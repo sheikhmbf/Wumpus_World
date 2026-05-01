@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wumpus World</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+    <header>
+      <h1>Wumpus World</h1>
+      <p class="subtitle">Logic-Based Inference Agent</p>
+    </header>
+
+    <div id="main-layout">
+
+      <!-- Left: Grid -->
+      <section id="grid-section">
+        <div id="grid-wrap">
+          <div id="grid"></div>
+        </div>
+
+        <div id="move-pad">
+          <button class="move-btn" onclick="move(0,1)" title="Up (W / ↑)">▲</button>
+          <div class="move-row">
+            <button class="move-btn" onclick="move(-1,0)" title="Left (A / ←)">◀</button>
+            <div class="move-center">🧍</div>
+            <button class="move-btn" onclick="move(1,0)" title="Right (D / →)">▶</button>
+          </div>
+          <button class="move-btn" onclick="move(0,-1)" title="Down (S / ↓)">▼</button>
+        </div>
+      </section>
+
+      <!-- Right: Panel -->
+      <section id="side-panel">
+
+        <div id="controls">
+          <label for="sz">Grid Size</label>
+          <input type="number" id="sz" value="4" min="3" max="8" />
+          <button class="btn-primary" onclick="startGame()">New Game</button>
+        </div>
+
+        <div id="stats">
+          <div class="stat-card">
+            <span class="stat-label">Score</span>
+            <span class="stat-val" id="score">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Arrows</span>
+            <span class="stat-val" id="arrows">1</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Steps</span>
+            <span class="stat-val" id="steps">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Status</span>
+            <span class="stat-val" id="status">Alive</span>
+          </div>
+        </div>
+
+        <div id="actions">
+          <button class="btn-action" onclick="shootArrow()">
+            <span class="btn-icon">🏹</span> Shoot Arrow <kbd>S</kbd>
+          </button>
+          <button class="btn-action" onclick="grabGold()">
+            <span class="btn-icon">🏆</span> Grab Gold <kbd>G</kbd>
+          </button>
+          <button class="btn-action" onclick="climbOut()">
+            <span class="btn-icon">🚪</span> Climb Out <kbd>C</kbd>
+          </button>
+          <button class="btn-toggle" id="ai-btn" onclick="toggleAI()">
+            AI Agent: <span id="ai-label">OFF</span>
+          </button>
+          <button class="btn-toggle" id="reveal-btn" onclick="toggleReveal()">
+            Reveal All: <span id="reveal-label">OFF</span>
+          </button>
+        </div>
+
+        <div id="legend">
+          <h3>Legend</h3>
+          <div class="legend-grid">
+            <span class="dot breeze"></span><span>Breeze (pit nearby)</span>
+            <span class="dot stench"></span><span>Stench (Wumpus nearby)</span>
+            <span class="dot glitter"></span><span>Glitter (gold here)</span>
+            <span class="leg-icon">🧍</span><span>Agent</span>
+            <span class="leg-icon">🏆</span><span>Gold</span>
+            <span class="leg-icon">👹</span><span>Wumpus</span>
+            <span class="leg-icon">⚫</span><span>Pit</span>
+            <span class="safe-swatch"></span><span>Inferred safe</span>
+          </div>
+        </div>
+
+        <div id="log-wrap">
+          <h3>Log</h3>
+          <div id="log"></div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="overlay">
+    <div id="overlay-box">
+      <div id="ov-icon"></div>
+      <h2 id="ov-title"></h2>
+      <p id="ov-msg"></p>
+      <button class="btn-primary" onclick="startGame()">Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
